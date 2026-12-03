@@ -1,0 +1,12 @@
+# Plumber configuration. Only the differences from the built-in defaults are
+# written here, everything else inherits them.
+extends: plumber:default
+
+github:
+  controls:
+    # main has no branch protection, a repository setting only an admin can
+    # change, so the check is off here and the gate reads the workflows alone.
+    # Delete these lines once main is protected.
+    # https://getplumber.io/docs/cli/issues/ISSUE-501
+    branchMustBeProtected:
+      enabled: false

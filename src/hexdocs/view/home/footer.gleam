@@ -43,6 +43,16 @@ pub fn footer() {
               h.text("Emailing Support"),
             ],
           ),
+          h.span([a.class("text-gray-600 dark:text-gray-200")], [h.text(". ")]),
+          h.a(
+            [
+              a.class("text-blue-600 dark:text-blue-600 font-medium"),
+              a.href("https://hex.pm/policies/abuse"),
+            ],
+            [
+              h.text("Report abuse"),
+            ],
+          ),
         ]),
         h.div([a.class("text-gray-600 dark:text-gray-200")], [
           h.text("Search powered by "),

@@ -1,6 +1,9 @@
+import gleam/string
 import gleeunit
 import gleeunit/should
 import hexdocs/config
+import hexdocs/view/home/footer
+import lustre/element
 
 pub fn main() {
   gleeunit.main()
@@ -19,4 +22,11 @@ pub fn hexdocs_package_version_url_without_version_test() {
 pub fn hexdocs_package_version_url_replaces_underscores_test() {
   config.hexdocs_package_version_url("ex_unit", "")
   |> should.equal("https://ex-unit.hexdocs.pm")
+}
+
+pub fn footer_links_report_abuse_test() {
+  footer.footer()
+  |> element.to_string
+  |> string.contains("href=\"https://hex.pm/policies/abuse\">Report abuse</a>")
+  |> should.be_true
 }
